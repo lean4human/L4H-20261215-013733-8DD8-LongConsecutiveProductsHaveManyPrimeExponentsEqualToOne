@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013733-8DD8-LongConsecutiveProductsHaveManyPrimeExponentsEqualToOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bcf48eb96e9ca228d0e3fd6fd4f16d272b8b19f61eb39b0e56d966d051a28f11",
+      "source": {
+        "revision": "577eb5833df692976aefb47eec2cb0733d57bf0b",
+        "path": "README.md",
+        "sha256": "34757a17c3e6320b84969da335540f3ee1e510ddfc868cfda39f94a3da6ae145",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 27, immediately after equation (6), the sentence beginning “In fact I would conjecture”.",
+        "prior_credit": "Paul Erdős proposed the uniform counting conjecture. Thomas F. Bloom lists it under Problem 137. The Formal Conjectures Authors give a Lean statement of the variant."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$, does there exist a threshold $n_0$ such that every product of $n>n_0$ consecutive positive integers has at least $k$ distinct prime divisors with exponent exactly $1$?",
+          "title": "Erdős’s conjecture on many exponent-one primes in every long consecutive product",
+          "value": "This asks for a uniform lower bound on the number of primes appearing exactly once as the block length grows."
+        },
+        "zh": {
+          "statement": "是否对每个正整数 $k$ 都存在阈值 $n_0$，使得当 $n>n_0$ 时，每段 $n$ 个连续正整数的乘积都有至少 $k$ 个不同的素因子，其指数恰为 $1$？",
+          "title": "埃尔德什关于长连续整数乘积含有任意多个一次素因子的猜想",
+          "value": "该命题要求随项数增长，一次素因子的个数有对所有起点一致的下界。"
+        }
+      }
+    }
+  }
 }
