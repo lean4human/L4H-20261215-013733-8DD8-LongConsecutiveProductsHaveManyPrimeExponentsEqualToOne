@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "固定上游还量化 k=0，空集即满足其见证要求，所以正值限制不改变命题真假。",
+      "clause": "count-threshold",
+      "conclusion": "每个正计数阈值 k 都需要一个门槛，后续所有超过门槛的长度都接受同一计数检验。",
+      "definitions": "k 表示所需的不同一次素因子个数，n₀ 表示以乘积项数为单位的长度门槛。",
+      "dependencies": "本条只用自然数顺序和量词。后续结论使用 Mathlib 的有限集基数来实现计数。",
+      "hypotheses": "原题只对有实际计数要求的正整数 k 提问，Lean 用 0 < k 约束这部分。",
+      "nonvacuity": "取 k=1 已提出存在一次素因子的要求。若把 k 增大，还必须满足新的最低计数。",
+      "quantifiers": "冻结目标第 4 至 5 行先全称量化 k，再对该 k 存在量化一个自然数门槛 n₀。",
+      "scope_and_credit": "这段对应冻结稿第 5 行前半与 Er82c 第 27 页式（6）后 Erdős 本人提出的计数猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "上游固定声明用正偏移量 m>0。对于冻结的 x=0，用上游偏移量 1、长度 n−1，因子 1 不改变乘积。",
+      "clause": "uniformity",
+      "conclusion": "同一个 n₀ 覆盖每个超过门槛的长度以及该长度的全部正整数起点。",
+      "definitions": "x 是首项前的偏移量。索引使用首项 m，m=x+1。索引末项 m+r 对应冻结末项 x+n，其中 r=n−1。",
+      "dependencies": "自然数上的 Filter.atTop 最终成立给出一个含端点的长度门槛；用 n>n₀ 表达时门槛可平移。",
+      "hypotheses": "Lean 使用 n₀<n 并令 x 遍历 ℕ，因此包括首项 1。索引评注的所有起点取正整数。",
+      "nonvacuity": "对任意 n₀ 可取 n=n₀+1，并可取 x=0、x=1 或任意更大的偏移量，量词条件有实际检验对象。",
+      "quantifiers": "第 5 行的顺序是先存在 n₀，再对每个 n>n₀ 及每个 x 检验，因此允许依赖 k 的门槛同时覆盖所有起点。",
+      "scope_and_credit": "冻结稿第 13 行末句和第 35 行末句对应 Er82c 第 27 页及 E137 评注，固定上游声明见第 60 至 65 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 所得乘积为 n!。n=0 的空积在门槛条件之外。x+n 是最后一个因子。",
+      "clause": "block-product",
+      "conclusion": "这个局部定义的 product 逐项等于 Er82c 式（5）左端的连续乘积。",
+      "definitions": "自然数的 Finset.Ioc x (x+n) 左开右闭，枚举 x+1、x+2 直到 x+n；恒等函数把各项本身交给乘积。",
+      "dependencies": "区间成员条件和有限集的乘积均由第 1 行导入的 Mathlib 提供，数学比对使用自然数顺序。",
+      "hypotheses": "长度 n>n₀≥0，偏移量 x≥0，因此区间有 n 个项，且每一项都是正整数。",
+      "nonvacuity": "例如 x=2、n=4 的区间为 3、4、5、6，乘积为 360，与冻结稿的公式给出同一对象。",
+      "quantifiers": "第 6 行在给定 n 和 x 后定义乘积，对每对满足门槛条件的输入使用同一定义。",
+      "scope_and_credit": "冻结稿第 13 行及第 35 行的乘积式来自 Er82c 印刷第 27 页式（5）的左端。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数为零的素数不进入素因子集合，指数大于一的素数被筛掉。p≤n 或 p>n 都可接受检验。",
+      "clause": "valuation-count",
+      "conclusion": "有限集基数至少为 k 等价于可选出 k 个彼此不同且满足 p∣P、p²∤P 的素数。",
+      "definitions": "primeFactors 每个素数只列一次。factorization p 读出 p 的指数。等式为一保留恰好一次的素因子。",
+      "dependencies": "Mathlib 的自然数 primeFactors、factorization 和 Finset.filter、Finset.card 表达这项计数。",
+      "hypotheses": "乘积由正整数构成，因此可用通常的素因数分解。式（5）按是否超过 n 把素数分成两组。",
+      "nonvacuity": "乘积 3·4·5·6=360 的素因子为 2、3、5，其中只有 5 的指数为一，故对应计数为 1。",
+      "quantifiers": "每个允许的长度和偏移量都分别得到一个素因子集合，并要求该集合中合格的素数达到给定 k。",
+      "scope_and_credit": "冻结稿第 5 行末句和第 31 行末句对应 Er82c 式（6）后所数的指数位置。ErSe75 另行约束素数大小。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文陈述把 n>n₀ 的严格不等式与 n 项连续正整数都写出，因此项数和最低允许长度可以分别读出。",
+      "clause": "chinese-statement",
+      "conclusion": "中文题面明确写出至少 k 个不同素因子以及指数恰为一，与英文题面及 Lean 的筛选等式一致。",
+      "definitions": "中文第 35 行用 P(x,n) 给出连续整数乘积，用带素数下标的 vₚ 给出分解指数。",
+      "dependencies": "用打包的 KaTeX 0.19.1 渲染题面六处、假设七处公式，检查 HTML 和 MathML 的下标、乘积上下限及关系符。",
+      "hypotheses": "第 35 行指定 x 非负、n 正，并写明同一个门槛适用于所有偏移量。",
+      "nonvacuity": "任意自然数门槛都允许更长区间。每个允许的长度都有从 1 开始的区间及任意后移的区间。",
+      "quantifiers": "中文第 31 行保留正整数 k、存在 n₀、所有更长区间的顺序，与目标第 4 至 7 行一致。",
+      "scope_and_credit": "中文来源见冻结稿第 39 行。保存的双语出处及管理详情都将强计数猜想归于 Erdős 1982 年第 27 页。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05529c5314689d4aff615aafceea3d3bb15e1566e3c1d38b8c5360baac8b9f82",
+  "repository": "lean4human/L4H-20261215-013733-8DD8-LongConsecutiveProductsHaveManyPrimeExponentsEqualToOne",
+  "reviewer_operation": "site-review-2BcoPPOnSpPLxHJImzCzNeI1yzPQy7fAI_i_vsZvtB8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er82c 第 27 页式（5）（6）和紧接的猜想句共同给出正长度块的乘积、每个 k 的统一门槛以及指数恰为一的计数。冻结的自然数区间与原乘积逐因子相同，筛选后的基数与指数一的素数个数相同。证明冻结命题即肯定原问。在经典逻辑下，否证则给出一个正计数阈值，对每个长度门槛仍有更长的块达不到该计数。第 28 页首段的一次素因子问题和 ErSe75 第 292 至 293 页的定理及大素因子猜想各有自己的范围。",
+  "source_digest": "e2f84401d9a723e76c133a9356190e3263bdc7dc49aae20827b38d317e48acb1",
+  "target_id": "proposition"
+}

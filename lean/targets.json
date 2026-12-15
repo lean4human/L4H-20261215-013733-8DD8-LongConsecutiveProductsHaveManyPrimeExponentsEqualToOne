@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bcf48eb96e9ca228d0e3fd6fd4f16d272b8b19f61eb39b0e56d966d051a28f11",
-      "source": {
-        "revision": "c7cb09f1cd95bc8e34702c40d6da2c47403b9bc9",
-        "path": "README.md",
-        "sha256": "e2f84401d9a723e76c133a9356190e3263bdc7dc49aae20827b38d317e48acb1",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 27, immediately after equation (6), the sentence beginning “In fact I would conjecture”.",
-        "prior_credit": "Paul Erdős proposed the uniform counting conjecture. Thomas F. Bloom lists it under Problem 137. The Formal Conjectures Authors give a Lean statement of the variant."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $k$, does there exist a threshold $n_0$ such that every product of $n>n_0$ consecutive positive integers has at least $k$ distinct prime divisors with exponent exactly $1$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于长连续整数乘积含有任意多个一次素因子的猜想",
           "value": "该命题要求随项数增长，一次素因子的个数有对所有起点一致的下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=n₀ 在严格门槛之外。把「最终」写成 n≥B 只需平移一个单位。k=0 时空集满足计数条件。n=0 被 n₀<n 排除。",
+        "correspondence": {
+          "conclusion": "筛出指数恰为一的素因子后，有限集的基数至少为 k。式（5）的两组素数都在计数范围内。",
+          "correspondence": "对正乘积，vₚ(P)=1 等价于 p∣P 且 p²∤P。索引写 m 到 m+r，令 m=x+1、r=n−1 可得到同一组因子，长度门槛相应平移。",
+          "definitions": "Finset.Ioc x (x + n) 是 x+1 到 x+n 的全部整数。primeFactors 给出乘积的素因子有限集，factorization p 给出 p 的指数。",
+          "hypotheses": "k 为正整数。对每个 k 选择自然数门槛 n₀。n₀ < n 强制长度为正。x 为任意非负整数，故首项 x+1 为任意正整数。",
+          "reviewer": "site-review-2BcoPPOnSpPLxHJImzCzNeI1yzPQy7fAI_i_vsZvtB8",
+          "scope": "本次核对 Er82c 的渐近计数猜想、原文及固定 Lean 的语义对应、双语公式展示和来源登记。命题 elaboration、证明核验和题仓 CI 属于后续验收。",
+          "source_statement": "Er82c 印刷第 27 页式（5）分解连续整数乘积，式（6）后的 “In fact I would conjecture” 句给出全部计数条件。E137 评注用整除与平方不整除重述。"
+        },
+        "dependencies": "冻结目标第 1 行导入 Mathlib，使用自然数区间、有限集乘积、素因子集合和分解指数。固定 Formal Conjectures 文件作陈述比对，所引变体以 sorry 结束。",
+        "domains": "Lean 中 k、n₀、n、x 均为自然数。k>0 与 n>n₀ 给出题面要求的正值，x=0 对应从 1 开始的区间。",
+        "evidence": {
+          "audit_sha256": "e691b6c46080ec448abdc7d93c56208721c09b4b8a142807eb6d3f2f16f31a49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05529c5314689d4aff615aafceea3d3bb15e1566e3c1d38b8c5360baac8b9f82"
+        },
+        "nonvacuity": "对每个自然数门槛 B 都可取 n=B+1，并可选每个自然数偏移量。故正长度和全称起点均有实际取值。",
+        "preparer": "site-publication-c7cb09f1cd95bc8e34702c40d6da2c47403b9bc9",
+        "reviewer": "site-review-2BcoPPOnSpPLxHJImzCzNeI1yzPQy7fAI_i_vsZvtB8",
+        "source_sha256": "e2f84401d9a723e76c133a9356190e3263bdc7dc49aae20827b38d317e48acb1",
+        "target_digest": "bcf48eb96e9ca228d0e3fd6fd4f16d272b8b19f61eb39b0e56d966d051a28f11"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 27, immediately after equation (6), the sentence beginning “In fact I would conjecture”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the uniform counting conjecture. Thomas F. Bloom lists it under Problem 137. The Formal Conjectures Authors give a Lean statement of the variant.",
+        "revision": "c7cb09f1cd95bc8e34702c40d6da2c47403b9bc9",
+        "sha256": "e2f84401d9a723e76c133a9356190e3263bdc7dc49aae20827b38d317e48acb1"
+      },
+      "state": "ready",
+      "target_digest": "bcf48eb96e9ca228d0e3fd6fd4f16d272b8b19f61eb39b0e56d966d051a28f11"
     }
   }
 }
